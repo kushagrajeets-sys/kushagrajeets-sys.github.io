@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d19">
   <meta name="description" content="Kushagra's personal portfolio showcasing game development projects, skills and achievements.">
+
   <title>Kushagra | Developer Portfolio</title>
 
   <style>
@@ -328,54 +328,117 @@
 
     /* SKILLS */
 
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .skill-item {
+    .skill-showcase {
+      padding: clamp(16px, 3vw, 26px);
+      margin-bottom: 24px;
       background: rgba(14, 25, 46, 0.88);
       border: 1px solid rgba(130, 165, 220, 0.18);
-      border-radius: 12px;
-      padding: 15px 17px;
-      color: #dce7fa;
-      cursor: pointer;
-      transition: border-color 0.2s;
+      border-radius: 17px;
     }
 
-    .skill-item:hover {
-      border-color: #6ea8ff;
+    .skill-showcase h3 {
+      font-size: 25px;
+      color: #e4edff;
+      margin-bottom: 16px;
     }
 
-    .skill-item summary {
-      font-weight: 700;
-      font-size: 14px;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    /* POWERED BY BLENDER */
 
-    .skill-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .skill-item summary::after {
-      content: "+";
-      color: #6ea8ff;
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .skill-item[open] summary::after {
-      content: "−";
-    }
-
-    .skill-item p {
-      color: #aab7cc;
+    .blender-credit {
+      color: #f5792a;
       font-size: 13px;
-      padding-top: 12px;
+      font-weight: 600;
+      margin-top: -12px;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    /* BUILDING GALLERY */
+
+    .building-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 16px;
+    }
+
+    .building-photo {
+      display: block;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(130, 165, 220, 0.20);
+      background: rgba(5, 10, 22, 0.65);
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: zoom-in;
+    }
+
+    .building-photo:hover,
+    .building-photo:focus-visible {
+      border-color: #6ea8ff;
+      transform: translateY(-3px);
+    }
+
+    .building-photo img {
+      display: block;
+      width: 100%;
+      height: 225px;
+      object-fit: contain;
+    }
+
+    .building-photo span {
+      display: block;
+      padding: 9px 12px;
+      color: #b9c6da;
+      font-size: 13px;
+    }
+
+    /* VFX VIDEO */
+
+    .vfx-video {
+      display: block;
+      width: 100%;
+      max-width: 850px;
+      margin: 0 auto;
+      max-height: 75vh;
+      background: #080d19;
+      border: 1px solid rgba(130, 165, 220, 0.20);
+      border-radius: 12px;
+    }
+
+    /* FULLSCREEN PHOTO PREVIEW */
+
+    .skill-lightbox {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      max-width: 96vw;
+      max-height: 94vh;
+      padding: 14px;
+      color: #f1f5ff;
+      background: #080d19;
+      border: 1px solid rgba(110, 168, 255, 0.35);
+      border-radius: 14px;
+    }
+
+    .skill-lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.88);
+    }
+
+    .skill-lightbox img {
+      display: block;
+      max-width: 88vw;
+      max-height: 78vh;
+      object-fit: contain;
+      margin: auto;
+    }
+
+    .skill-lightbox button {
+      display: block;
+      margin: 0 0 10px auto;
+    }
+
+    .skill-lightbox p {
+      text-align: center;
+      margin-top: 9px;
     }
 
     /* CONTACT */
@@ -493,7 +556,7 @@
       margin-top: 9px;
     }
 
-    /* RESPONSIVE */
+    /* RESPONSIVE DESIGN */
 
     @media (max-width: 750px) {
       nav {
@@ -513,10 +576,6 @@
 
       .projects-grid {
         grid-template-columns: 1fr;
-      }
-
-      .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .hero {
@@ -548,10 +607,6 @@
         gap: 10px;
       }
 
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
       .achievement-card {
         flex-direction: column;
       }
@@ -566,12 +621,15 @@
 <body>
 
   <!-- BACKGROUND VIDEO -->
+
   <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
     <source src="Mai-Sakurajima%20with%20Snowball_HN%20Studio-%28H%C3%B9ng_Nguy%E1%BB%85n%29.mp4" type="video/mp4">
   </video>
+
   <div class="background-overlay"></div>
 
   <!-- NAVIGATION -->
+
   <nav>
     <a href="#home" class="logo">Kushagra<span>.</span></a>
 
@@ -586,8 +644,12 @@
   </nav>
 
   <!-- HERO -->
+
   <section class="hero" id="home">
-    <div class="hero-tag">Welcome to my portfolio</div>
+
+    <div class="hero-tag">
+      Welcome to my portfolio
+    </div>
 
     <h1>
       Hi, I'm <span>Kushagra</span><br>
@@ -600,17 +662,31 @@
     </p>
 
     <div class="hero-buttons">
-      <a href="#projects" class="btn btn-primary">Explore My Projects</a>
-      <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      <a href="#projects" class="btn btn-primary">
+        Explore My Projects
+      </a>
+
+      <a href="#contact" class="btn btn-secondary">
+        Contact Me
+      </a>
     </div>
+
   </section>
 
   <!-- ABOUT -->
+
   <section id="about">
-    <h2 class="section-heading">About <span>Me</span></h2>
-    <p class="section-description">A little introduction.</p>
+
+    <h2 class="section-heading">
+      About <span>Me</span>
+    </h2>
+
+    <p class="section-description">
+      A little introduction.
+    </p>
 
     <div class="about-card">
+
       <p>
         I'm interested in game development, programming, technology
         and creative problem-solving. I enjoy experimenting with ideas
@@ -622,12 +698,19 @@
         opportunity to improve my technical knowledge, creativity
         and ability to solve problems.
       </p>
+
     </div>
+
   </section>
 
   <!-- PROJECTS -->
+
   <section id="projects">
-    <h2 class="section-heading">My <span>Projects</span></h2>
+
+    <h2 class="section-heading">
+      My <span>Projects</span>
+    </h2>
+
     <p class="section-description">
       Games and projects I've worked on and continue to develop.
     </p>
@@ -635,13 +718,20 @@
     <div class="projects-grid">
 
       <!-- DEMONBLOX -->
+
       <article class="project-card">
+
         <div class="project-icon">⚔️</div>
 
         <h3>DemonBlox</h3>
-        <div class="project-type">Roblox Game</div>
 
-        <div class="project-role">Owner + Developer</div>
+        <div class="project-type">
+          Roblox Game
+        </div>
+
+        <div class="project-role">
+          Owner + Developer
+        </div>
 
         <p>
           A Demon Slayer-inspired Roblox RPG featuring Slayer and
@@ -649,7 +739,9 @@
           NPCs and progression.
         </p>
 
-        <p>Solo-developed by me.</p>
+        <p>
+          Solo-developed by me.
+        </p>
 
         <a
           class="project-link"
@@ -658,16 +750,24 @@
           rel="noopener noreferrer">
           View Game ↗
         </a>
+
       </article>
 
       <!-- DEMON BLADE -->
+
       <article class="project-card">
+
         <div class="project-icon">🗡️</div>
 
         <h3>Demon Blade</h3>
-        <div class="project-type">Roblox Game</div>
 
-        <div class="project-role">Developer</div>
+        <div class="project-type">
+          Roblox Game
+        </div>
+
+        <div class="project-role">
+          Developer
+        </div>
 
         <p>
           Worked as the developer on Demon Blade, contributing
@@ -685,14 +785,20 @@
           rel="noopener noreferrer">
           View Game ↗
         </a>
+
       </article>
 
       <!-- FUTURE PROJECTS -->
+
       <article class="project-card coming-soon">
+
         <div class="project-icon">🚀</div>
 
         <h3>Future Projects</h3>
-        <div class="project-type">Coming Soon</div>
+
+        <div class="project-type">
+          Coming Soon
+        </div>
 
         <p>
           More creative projects, game development experiments
@@ -702,111 +808,236 @@
         <a href="#contact" class="project-link">
           Stay Connected ↗
         </a>
+
       </article>
 
     </div>
+
   </section>
 
   <!-- ACHIEVEMENTS -->
+
   <section id="achievements">
-    <h2 class="section-heading">My <span>Achievements</span></h2>
+
+    <h2 class="section-heading">
+      My <span>Achievements</span>
+    </h2>
+
     <p class="section-description">
       Some milestones from my journey.
     </p>
 
     <div class="achievement-card">
+
       <img
         src="coder.png"
         alt="Coding achievement"
         class="achievement-image">
 
       <div>
-        <h3>🏆 2nd Prize — Game Making Competition 2025</h3>
+
+        <h3>
+          🏆 2nd Prize — Game Making Competition 2025
+        </h3>
+
         <p>
           Awarded second prize in a game-making competition
           at NC Jindal Public School as part of a three-person team.
         </p>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- SKILLS -->
+
   <section id="skills">
-    <h2 class="section-heading">My <span>Skills</span></h2>
+
+    <h2 class="section-heading">
+      My <span>Skills</span>
+    </h2>
+
     <p class="section-description">
-      Click on a skill to learn more.
+      A showcase of my Roblox building and visual effects work.
     </p>
 
-    <div class="skills-grid">
+    <!-- BUILDING -->
 
-      <details class="skill-item">
-        <summary>Game Development</summary>
-        <p>Creating and developing interactive game experiences.</p>
-      </details>
+    <article class="skill-showcase">
 
-      <details class="skill-item">
-        <summary>Roblox Development</summary>
-        <p>Building Roblox experiences, environments and gameplay systems.</p>
-      </details>
+      <h3>Building</h3>
 
-      <details class="skill-item">
-        <summary>Lua / Luau</summary>
-        <p>Using Luau scripting for Roblox game mechanics and systems.</p>
-      </details>
+      <p class="blender-credit">
+        (Powered by Blender)
+      </p>
 
-      <details class="skill-item">
-        <summary>Programming</summary>
-        <p>Learning programming concepts and applying them in projects.</p>
-      </details>
+      <div class="building-gallery">
 
-      <details class="skill-item">
-        <summary>Coding</summary>
-        <p>Writing code and experimenting with technical solutions.</p>
-      </details>
+        <!-- BUILDING PHOTO 1 -->
 
-      <details class="skill-item">
-        <summary>Game Design</summary>
-        <p>Planning gameplay, environments, progression and player experiences.</p>
-      </details>
+        <a
+          class="building-photo"
+          href="japanese-environment.png"
+          target="_blank"
+          rel="noopener">
 
-      <details class="skill-item">
-        <summary>Problem Solving</summary>
-        <p>Breaking down challenges and finding practical solutions.</p>
-      </details>
+          <img
+            src="japanese-environment.png"
+            alt="Japanese-style multi-level environment"
+            loading="lazy">
 
-      <details class="skill-item">
-        <summary>Creative Thinking</summary>
-        <p>Developing original ideas and exploring different approaches.</p>
-      </details>
+          <span>
+            Japanese-style multi-level environment
+          </span>
 
-      <details class="skill-item">
-        <summary>Teamwork</summary>
-        <p>Collaborating with others to work towards shared goals.</p>
-      </details>
+        </a>
 
-      <details class="skill-item">
-        <summary>Debugging</summary>
-        <p>Identifying issues, testing changes and improving code.</p>
-      </details>
+        <!-- BUILDING PHOTO 2 -->
 
-      <details class="skill-item">
-        <summary>Gameplay Systems</summary>
-        <p>Working on combat, progression, interactions and game mechanics.</p>
-      </details>
+        <a
+          class="building-photo"
+          href="moonlit-village.png"
+          target="_blank"
+          rel="noopener">
 
-      <details class="skill-item">
-        <summary>NPC Development</summary>
-        <p>Exploring non-player characters, behaviours and AI systems.</p>
-      </details>
+          <img
+            src="moonlit-village.png"
+            alt="Moonlit village"
+            loading="lazy">
 
-    </div>
+          <span>
+            Moonlit village
+          </span>
+
+        </a>
+
+        <!-- BUILDING PHOTO 3 -->
+
+        <a
+          class="building-photo"
+          href="japanese-castle.png"
+          target="_blank"
+          rel="noopener">
+
+          <img
+            src="japanese-castle.png"
+            alt="Japanese castle and torii gate"
+            loading="lazy">
+
+          <span>
+            Japanese castle and torii gate
+          </span>
+
+        </a>
+
+        <!-- BUILDING PHOTO 4 -->
+
+        <a
+          class="building-photo"
+          href="snowy-forest-village.png"
+          target="_blank"
+          rel="noopener">
+
+          <img
+            src="snowy-forest-village.png"
+            alt="Snow-covered forest village"
+            loading="lazy">
+
+          <span>
+            Snow-covered forest village
+          </span>
+
+        </a>
+
+        <!-- BUILDING PHOTO 5 -->
+
+        <a
+          class="building-photo"
+          href="winter-village.png"
+          target="_blank"
+          rel="noopener">
+
+          <img
+            src="winter-village.png"
+            alt="Medieval winter village entrance"
+            loading="lazy">
+
+          <span>
+            Medieval winter village entrance
+          </span>
+
+        </a>
+
+      </div>
+
+    </article>
+
+    <!-- VFX -->
+
+    <article class="skill-showcase">
+
+      <h3>VFX (Visual Effects)</h3>
+
+      <video
+        class="vfx-video"
+        controls
+        playsinline
+        preload="metadata"
+        aria-label="Roblox visual effects showcase">
+
+        <source
+          src="vfx-showcase.mp4"
+          type="video/mp4">
+
+        Your browser does not support video playback.
+
+        <a href="vfx-showcase.mp4">
+          Open the VFX video.
+        </a>
+
+      </video>
+
+    </article>
+
+    <!-- FULLSCREEN BUILDING PHOTO VIEWER -->
+
+    <dialog
+      class="skill-lightbox"
+      id="buildingLightbox"
+      aria-label="Building photo preview">
+
+      <form method="dialog">
+
+        <button
+          class="btn btn-secondary"
+          type="submit">
+          Close ✕
+        </button>
+
+      </form>
+
+      <img
+        id="buildingLightboxImage"
+        alt="">
+
+      <p id="buildingLightboxCaption"></p>
+
+    </dialog>
+
   </section>
 
   <!-- CONTACT -->
+
   <section id="contact">
-    <h2 class="section-heading">Get In <span>Touch</span></h2>
+
+    <h2 class="section-heading">
+      Get In <span>Touch</span>
+    </h2>
 
     <div class="contact-card">
+
       <h2>Let's Connect!</h2>
 
       <p>
@@ -815,6 +1046,7 @@
       </p>
 
       <div class="contact-links">
+
         <a
           class="btn btn-primary"
           href="https://github.com/kushagrajeets-sys"
@@ -837,29 +1069,55 @@
           type="button">
           Copy Discord Username
         </button>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- FOOTER -->
+
   <footer>
-    <p>© <span id="year"></span> Kushagra. All rights reserved.</p>
-    <p>Designed and developed with creativity.</p>
+
+    <p>
+      © <span id="year"></span> Kushagra. All rights reserved.
+    </p>
+
+    <p>
+      Designed and developed with creativity.
+    </p>
+
   </footer>
 
   <!-- SNOWFALL MUSIC PLAYER -->
+
   <div class="music-player">
+
     <div class="music-info">
+
       <div class="music-icon">❄️</div>
 
       <div>
-        <div class="music-title">Snowfall</div>
-        <div class="music-subtitle">Background Music</div>
+
+        <div class="music-title">
+          Snowfall
+        </div>
+
+        <div class="music-subtitle">
+          Background Music
+        </div>
+
       </div>
+
     </div>
 
     <audio id="backgroundMusic" loop preload="none">
-      <source src="snowfall.mp3.mp3" type="audio/mpeg">
+
+      <source
+        src="snowfall.mp3.mp3"
+        type="audio/mpeg">
+
     </audio>
 
     <button id="musicButton" type="button">
@@ -867,7 +1125,11 @@
     </button>
 
     <div class="volume-control">
-      <label for="volumeSlider">Volume</label>
+
+      <label for="volumeSlider">
+        Volume
+      </label>
+
       <input
         type="range"
         id="volumeSlider"
@@ -875,81 +1137,193 @@
         max="1"
         step="0.01"
         value="0.35">
+
     </div>
 
-    <div id="musicStatus">Music is currently off</div>
+    <div id="musicStatus">
+      Music is currently off
+    </div>
+
   </div>
 
   <!-- JAVASCRIPT -->
+
   <script>
+
     // FOOTER YEAR
+
     document.getElementById("year").textContent =
       new Date().getFullYear();
 
+
     // DISCORD COPY BUTTON
-    const discordButton = document.getElementById("discordButton");
+
+    const discordButton =
+      document.getElementById("discordButton");
 
     discordButton.addEventListener("click", async () => {
+
       try {
+
         await navigator.clipboard.writeText("kushagra_2012");
-        discordButton.textContent = "Copied: kushagra_2012";
+
+        discordButton.textContent =
+          "Copied: kushagra_2012";
 
         setTimeout(() => {
-          discordButton.textContent = "Copy Discord Username";
+
+          discordButton.textContent =
+            "Copy Discord Username";
+
         }, 2200);
+
       } catch (error) {
-        discordButton.textContent = "Copy unavailable";
+
+        discordButton.textContent =
+          "Copy unavailable";
+
       }
+
     });
 
+
     // MUSIC PLAYER
-    const music = document.getElementById("backgroundMusic");
-    const musicButton = document.getElementById("musicButton");
-    const volumeSlider = document.getElementById("volumeSlider");
-    const musicStatus = document.getElementById("musicStatus");
+
+    const music =
+      document.getElementById("backgroundMusic");
+
+    const musicButton =
+      document.getElementById("musicButton");
+
+    const volumeSlider =
+      document.getElementById("volumeSlider");
+
+    const musicStatus =
+      document.getElementById("musicStatus");
 
     music.volume = 0.35;
 
+
     musicButton.addEventListener("click", async () => {
+
       if (music.paused) {
+
         try {
+
           await music.play();
-          musicButton.textContent = "Ⅱ Pause Music";
-          musicStatus.textContent = "Now playing Snowfall";
+
+          musicButton.textContent =
+            "Ⅱ Pause Music";
+
+          musicStatus.textContent =
+            "Now playing Snowfall";
+
         } catch (error) {
+
           musicStatus.textContent =
             "Unable to play music. Please check the audio file.";
+
         }
+
       } else {
+
         music.pause();
-        musicButton.textContent = "▶ Enable Music";
-        musicStatus.textContent = "Music is currently off";
+
+        musicButton.textContent =
+          "▶ Enable Music";
+
+        musicStatus.textContent =
+          "Music is currently off";
+
       }
+
     });
+
 
     volumeSlider.addEventListener("input", () => {
-      music.volume = Number(volumeSlider.value);
+
+      music.volume =
+        Number(volumeSlider.value);
+
     });
+
 
     music.addEventListener("error", () => {
+
       musicStatus.textContent =
         "Audio file not found. Check the filename.";
+
     });
 
-    // ONLY ONE SKILL DESCRIPTION OPEN AT A TIME
-    const skillItems = document.querySelectorAll(".skill-item");
 
-    skillItems.forEach((item) => {
-      item.addEventListener("toggle", () => {
-        if (item.open) {
-          skillItems.forEach((otherItem) => {
-            if (otherItem !== item) {
-              otherItem.open = false;
-            }
-          });
+    // BUILDING PHOTO PREVIEW
+
+    const buildingLightbox =
+      document.getElementById("buildingLightbox");
+
+    const buildingLightboxImage =
+      document.getElementById("buildingLightboxImage");
+
+    const buildingLightboxCaption =
+      document.getElementById("buildingLightboxCaption");
+
+
+    document.querySelectorAll(".building-photo").forEach((photo) => {
+
+      photo.addEventListener("click", (event) => {
+
+        if (
+          typeof buildingLightbox.showModal !== "function" ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
         }
+
+        event.preventDefault();
+
+        buildingLightboxImage.src =
+          photo.href;
+
+        buildingLightboxImage.alt =
+          photo.querySelector("img").alt;
+
+        buildingLightboxCaption.textContent =
+          buildingLightboxImage.alt;
+
+        buildingLightbox.showModal();
+
       });
+
     });
+
+
+    // CLOSE PHOTO PREVIEW WHEN CLICKING OUTSIDE
+
+    buildingLightbox.addEventListener("click", (event) => {
+
+      if (event.target === buildingLightbox) {
+
+        const rect =
+          buildingLightbox.getBoundingClientRect();
+
+        if (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        ) {
+
+          buildingLightbox.close();
+
+        }
+
+      }
+
+    });
+
   </script>
 
 </body>
