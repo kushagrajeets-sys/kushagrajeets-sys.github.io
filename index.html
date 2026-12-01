@@ -311,6 +311,8 @@
       margin-bottom: 16px;
     }
 
+    /* POWERED BY BLENDER */
+
     .blender-credit {
       color: #f5792a;
       font-size: 13px;
@@ -356,29 +358,6 @@
       padding: 9px 12px;
       color: #b9c6da;
       font-size: 13px;
-    }
-
-    /* ZOMBIE MODEL DETAILS */
-
-    .building-photo .model-title {
-      color: #e4edff;
-      font-size: 15px;
-      font-weight: 700;
-      padding-bottom: 3px;
-    }
-
-    .building-photo .model-stats {
-      color: #6ea8ff;
-      font-size: 12px;
-      font-weight: 600;
-      padding-top: 0;
-      padding-bottom: 3px;
-    }
-
-    .building-photo .model-description {
-      font-size: 12px;
-      color: #aab7cc;
-      padding-top: 0;
     }
 
     /* VFX VIDEO */
@@ -922,29 +901,15 @@
           class="building-photo"
           href="zombie.png"
           target="_blank"
-          rel="noopener"
-          data-caption="Zombie Character — Blender Asset Optimization | 431,141 to 19,961 faces | 95.37% reduction | Original PBR textures preserved">
+          rel="noopener">
 
           <img
             src="zombie.png"
-            alt="Textured 3D zombie character optimized in Blender"
+            alt="Zombie Character - 3D Model"
             loading="lazy">
 
-          <span class="model-title">
-            Zombie Character — 3D Model
-          </span>
-
-          <span class="model-stats">
-            431,141 → 19,961 Faces
-          </span>
-
-          <span class="model-stats">
-            95.37% Geometry Reduction
-          </span>
-
-          <span class="model-description">
-            Tripo AI base model, optimized in Blender
-            for Roblox with original PBR textures preserved.
+          <span>
+            Zombie Character - 3D Model
           </span>
 
         </a>
@@ -1270,7 +1235,7 @@
           photo.querySelector("img").alt;
 
         buildingLightboxCaption.textContent =
-          photo.dataset.caption || buildingLightboxImage.alt;
+          buildingLightboxImage.alt;
 
         buildingLightbox.showModal();
 
