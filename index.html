@@ -558,6 +558,69 @@
         font-size: 43px;
       }
     }
+    /* Portfolio rating */
+    #rateAgain {
+      background: none;
+      color: #91bdff;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    #rating {
+      position: fixed;
+      z-index: 210;
+      left: 18px;
+      bottom: 18px;
+      width: min(510px, calc(100% - 36px));
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid #385479;
+      background: #0c182d;
+      box-shadow: 0 12px 44px #0008;
+      max-height: 85dvh;
+      overflow: auto;
+    }
+
+    #rating h3 { padding-right: 32px; font-size: 19px; }
+    #rating p { font-size: 13px; color: #b9c6da; }
+    #rating button {
+      cursor: pointer;
+      color: #e4edff;
+      background: #152b49;
+      border: 1px solid #345075;
+      border-radius: 9px;
+      height: 42px;
+      font: bold 15px Arial, sans-serif;
+    }
+    #rating #closeRating {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 42px;
+      background: transparent;
+      border: none;
+      font-size: 25px;
+    }
+    #scores {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin: 14px 0 10px;
+    }
+    #rating button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+      background: #83b6ff;
+      color: #071326;
+    }
+    @media (max-width: 860px) {
+      footer { padding-bottom: 215px; }
+      #rating { bottom: min(210px, 32dvh); }
+    }
+    @media (max-width: 530px) {
+      #scores { grid-template-columns: repeat(5, 1fr); }
+    }
   </style>
 </head>
 
@@ -1103,7 +1166,16 @@
       Designed and developed with creativity.
     </p>
 
+    <button id="rateAgain" aria-controls="rating">Rate my portfolio</button>
   </footer>
+
+  <aside id="rating" aria-labelledby="ratingTitle" hidden>
+    <button id="closeRating" aria-label="Close rating">×</button>
+    <h3 id="ratingTitle">How would you rate my portfolio?</h3>
+    <p>Choose a score from 1 (poor) to 10 (excellent).</p>
+    <div id="scores" role="group" aria-label="Portfolio score"></div>
+    <p id="ratingStatus" role="status">Your score stays in this browser.</p>
+  </aside>
 
   <!-- SNOWFALL MUSIC PLAYER -->
 
@@ -1339,6 +1411,72 @@
 
     });
 
+
+    // Show once at the end without taking focus or blocking the gallery.
+    const rating = document.getElementById('rating');
+    const scores = document.getElementById('scores');
+    const ratingStatus = document.getElementById('ratingStatus');
+    const rateAgain = document.getElementById('rateAgain');
+    let prompted = false;
+    let score = 0;
+    try {
+      score = Number(localStorage.getItem('portfolioScore'));
+      prompted = !!score || !!sessionStorage.getItem('ratingShown');
+    } catch { /* Storage may be disabled. */ }
+
+    function markScore() {
+      for (const button of scores.children) {
+        button.setAttribute('aria-pressed', String(Number(button.textContent) === score));
+      }
+    }
+
+    for (let i = 1; i <= 10; i++) {
+      const button = document.createElement('button');
+      button.textContent = i;
+      button.addEventListener('click', () => {
+        score = i;
+        markScore();
+        ratingStatus.textContent = 'Your rating: ' + i + '/10. Thanks!';
+        try {
+          localStorage.setItem('portfolioScore', String(i));
+          ratingStatus.textContent += ' Saved only in this browser.';
+        } catch {
+          ratingStatus.textContent += ' This page only.';
+        }
+      });
+      scores.append(button);
+    }
+    markScore();
+
+    function showRating() {
+      prompted = true;
+      try { sessionStorage.setItem('ratingShown', '1'); } catch {}
+      rating.hidden = false;
+    }
+
+    function hideRating() {
+      const restoreFocus = rating.contains(document.activeElement);
+      rating.hidden = true;
+      if (restoreFocus) rateAgain.focus({ preventScroll: true });
+    }
+
+    rateAgain.addEventListener('click', () => {
+      showRating();
+      (scores.querySelector('[aria-pressed="true"]') || scores.firstChild).focus();
+    });
+    document.getElementById('closeRating').addEventListener('click', hideRating);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !rating.hidden) hideRating();
+    });
+
+    function checkPageEnd() {
+      const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+      if (remaining > 80 && !rating.hidden) hideRating();
+      if (!prompted && remaining <= 8 && !buildingLightbox.open) showRating();
+    }
+    window.addEventListener('scroll', checkPageEnd, { passive: true });
+    window.addEventListener('load', checkPageEnd);
+    buildingLightbox.addEventListener('close', checkPageEnd);
   </script>
 
 </body>
