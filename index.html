@@ -559,66 +559,49 @@
       }
     }
     /* Portfolio rating */
-    #rateAgain {
-      background: none;
-      color: #91bdff;
-      border: none;
-      padding: 10px;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    #rating { padding-top: 20px; max-width: 860px; }
+    #rating p, #rating time { color: #b9c6da; font-size: 14px; }
+    #scores {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 7px;
+      margin-top: 18px;
     }
-
-    #rating {
-      position: fixed;
-      z-index: 210;
-      left: 18px;
-      bottom: 18px;
-      width: min(510px, calc(100% - 36px));
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid #385479;
-      background: #0c182d;
-      box-shadow: 0 12px 44px #0008;
-      max-height: 85dvh;
-      overflow: auto;
-    }
-
-    #rating h3 { padding-right: 32px; font-size: 19px; }
-    #rating p { font-size: 13px; color: #b9c6da; }
-    #rating button {
+    #scores button {
       cursor: pointer;
       color: #e4edff;
       background: #152b49;
       border: 1px solid #345075;
       border-radius: 9px;
-      height: 42px;
-      font: bold 15px Arial, sans-serif;
+      height: 46px;
+      font: bold 16px Arial, sans-serif;
     }
-    #rating #closeRating {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 42px;
-      background: transparent;
-      border: none;
-      font-size: 25px;
-    }
-    #scores {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 5px;
-      margin: 14px 0 10px;
-    }
-    #rating button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    #scores button:is(:hover, :focus-visible, [aria-pressed="true"]) {
       background: #83b6ff;
       color: #071326;
     }
-    @media (max-width: 860px) {
-      footer { padding-bottom: 215px; }
-      #rating { bottom: min(210px, 32dvh); }
+    #reviewPanel { margin-top: 20px; }
+    #reviewText {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0 12px;
+      border: 1px solid #385479;
+      border-radius: 10px;
+      color: #eef5ff;
+      background: #081120;
+      font: 16px/1.5 Arial, sans-serif;
+      resize: vertical;
     }
-    @media (max-width: 530px) {
+    #reviewPanel .btn { margin-top: 14px; }
+    .review-heading { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    #reviewSummary { margin: 10px 0 18px; }
+    #reviews article { padding: 18px 0; border-top: 1px solid #294264; overflow-wrap: anywhere; }
+    #reviews strong { color: #91bdff; margin-right: 14px; }
+    #reviews time { display: block; font-size: 12px; }
+    #reviews p { white-space: pre-wrap; margin-top: 8px; color: #e4edff; }
+    footer { padding-bottom: 215px; }
+    @media (max-width: 650px) {
       #scores { grid-template-columns: repeat(5, 1fr); }
     }
   </style>
@@ -1154,6 +1137,30 @@
 
   </section>
 
+  <section id="rating" aria-labelledby="ratingTitle">
+    <h2 class="section-heading" id="ratingTitle">Ratings &amp; <span>Reviews</span></h2>
+    <div class="skill-showcase">
+      <h3>How would you rate my portfolio?</h3>
+      <p>Choose a score from 1 (poor) to 10 (excellent).</p>
+      <div id="scores" role="group" aria-label="Portfolio score"></div>
+      <div id="reviewPanel" hidden>
+        <label for="reviewText">Your comment (optional)</label>
+        <textarea id="reviewText" rows="4" maxlength="500"
+          placeholder="What stood out? What could I improve?"></textarea>
+        <p>Sign in to GitHub and confirm the prefilled issue to publish. Your score, comment and GitHub username will be public.</p>
+        <a id="publishReview" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Continue to GitHub ↗</a>
+      </div>
+    </div>
+    <div class="skill-showcase">
+      <div class="review-heading">
+        <h3>Visitor reviews</h3>
+        <button id="refreshReviews" class="btn btn-secondary">Refresh</button>
+      </div>
+      <p id="reviewSummary" role="status">Loading reviews…</p>
+      <div id="reviews"></div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
 
   <footer>
@@ -1166,16 +1173,7 @@
       Designed and developed with creativity.
     </p>
 
-    <button id="rateAgain" aria-controls="rating">Rate my portfolio</button>
   </footer>
-
-  <aside id="rating" aria-labelledby="ratingTitle" hidden>
-    <button id="closeRating" aria-label="Close rating">×</button>
-    <h3 id="ratingTitle">How would you rate my portfolio?</h3>
-    <p>Choose a score from 1 (poor) to 10 (excellent).</p>
-    <div id="scores" role="group" aria-label="Portfolio score"></div>
-    <p id="ratingStatus" role="status">Your score stays in this browser.</p>
-  </aside>
 
   <!-- SNOWFALL MUSIC PLAYER -->
 
@@ -1412,71 +1410,95 @@
     });
 
 
-    // Show once at the end without taking focus or blocking the gallery.
-    const rating = document.getElementById('rating');
+    // Public reviews use a dedicated issue title so other repository issues stay out.
+    const repo = 'kushagrajeets-sys/kushagrajeets-sys.github.io';
     const scores = document.getElementById('scores');
-    const ratingStatus = document.getElementById('ratingStatus');
-    const rateAgain = document.getElementById('rateAgain');
-    let prompted = false;
-    let score = 0;
-    try {
-      score = Number(localStorage.getItem('portfolioScore'));
-      prompted = !!score || !!sessionStorage.getItem('ratingShown');
-    } catch { /* Storage may be disabled. */ }
+    const reviewPanel = document.getElementById('reviewPanel');
+    const reviewText = document.getElementById('reviewText');
+    const publishReview = document.getElementById('publishReview');
+    const refreshReviews = document.getElementById('refreshReviews');
+    const summary = document.getElementById('reviewSummary');
+    const reviews = document.getElementById('reviews');
+    let score;
+    let openedGitHub = false;
 
-    function markScore() {
-      for (const button of scores.children) {
-        button.setAttribute('aria-pressed', String(Number(button.textContent) === score));
-      }
+    function updateReviewLink() {
+      const url = new URL('https://github.com/' + repo + '/issues/new');
+      url.searchParams.set('title', 'Portfolio review: ' + score + '/10');
+      url.searchParams.set('body', reviewText.value.trim());
+      publishReview.href = url.href;
     }
 
     for (let i = 1; i <= 10; i++) {
       const button = document.createElement('button');
       button.textContent = i;
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-controls', 'reviewPanel');
       button.addEventListener('click', () => {
         score = i;
-        markScore();
-        ratingStatus.textContent = 'Your rating: ' + i + '/10. Thanks!';
-        try {
-          localStorage.setItem('portfolioScore', String(i));
-          ratingStatus.textContent += ' Saved only in this browser.';
-        } catch {
-          ratingStatus.textContent += ' This page only.';
+        for (const item of scores.children) {
+          item.setAttribute('aria-pressed', String(item === button));
         }
+        reviewPanel.hidden = false;
+        updateReviewLink();
       });
       scores.append(button);
     }
-    markScore();
+    reviewText.addEventListener('input', updateReviewLink);
+    publishReview.addEventListener('click', () => { openedGitHub = true; });
 
-    function showRating() {
-      prompted = true;
-      try { sessionStorage.setItem('ratingShown', '1'); } catch {}
-      rating.hidden = false;
+    async function loadReviews() {
+      if (refreshReviews.disabled) return;
+      refreshReviews.disabled = true;
+      summary.textContent = 'Loading reviews…';
+      try {
+        const fragment = document.createDocumentFragment();
+        let total = 0;
+        let count = 0;
+        for (let page = 1; ; page++) {
+          const response = await fetch('https://api.github.com/repos/' + repo +
+            '/issues?state=all&per_page=100&page=' + page, { cache: 'no-cache' });
+          if (!response.ok) throw new Error('Reviews unavailable');
+          const issues = await response.json();
+          for (const issue of issues) {
+            const match = /^Portfolio review: (10|[1-9])\/10$/.exec(issue.title);
+            if (!match || issue.pull_request || issue.state_reason === 'not_planned') continue;
+            const card = document.createElement('article');
+            const badge = document.createElement('strong');
+            badge.textContent = match[1] + '/10';
+            const date = document.createElement('time');
+            date.dateTime = issue.created_at;
+            date.textContent = new Date(issue.created_at).toLocaleDateString();
+            card.append(badge, '@' + issue.user.login, date);
+            if (issue.body) {
+              const comment = document.createElement('p');
+              comment.textContent = issue.body;
+              card.append(comment);
+            }
+            fragment.append(card);
+            total += Number(match[1]);
+            count++;
+          }
+          if (issues.length < 100) break;
+        }
+        reviews.replaceChildren(fragment);
+        summary.textContent = count ? (total / count).toFixed(1) + '/10 · ' +
+          count + (count === 1 ? ' review' : ' reviews') : 'No reviews yet. Be the first to rate my portfolio.';
+      } catch {
+        summary.textContent = 'Couldn’t load reviews. Try refreshing in a moment.';
+      } finally {
+        refreshReviews.disabled = false;
+      }
     }
 
-    function hideRating() {
-      const restoreFocus = rating.contains(document.activeElement);
-      rating.hidden = true;
-      if (restoreFocus) rateAgain.focus({ preventScroll: true });
-    }
-
-    rateAgain.addEventListener('click', () => {
-      showRating();
-      (scores.querySelector('[aria-pressed="true"]') || scores.firstChild).focus();
+    refreshReviews.addEventListener('click', loadReviews);
+    window.addEventListener('focus', () => {
+      if (openedGitHub) {
+        openedGitHub = false;
+        loadReviews();
+      }
     });
-    document.getElementById('closeRating').addEventListener('click', hideRating);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !rating.hidden) hideRating();
-    });
-
-    function checkPageEnd() {
-      const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
-      if (remaining > 80 && !rating.hidden) hideRating();
-      if (!prompted && remaining <= 8 && !buildingLightbox.open) showRating();
-    }
-    window.addEventListener('scroll', checkPageEnd, { passive: true });
-    window.addEventListener('load', checkPageEnd);
-    buildingLightbox.addEventListener('close', checkPageEnd);
+    loadReviews();
   </script>
 
 </body>
